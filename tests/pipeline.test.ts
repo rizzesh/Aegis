@@ -284,6 +284,16 @@ describe('governance pipeline & stats', () => {
     // Underlying violation analytics remain intact after override
     expect(stats.topViolations.reduce((sum, v) => sum + v.count, 0)).toBe(3);
     expect(stats.averageSeverity).toBeCloseTo((8 + 10 + 5) / 3);
+    // Recent activity reflects current overridden status even with 0 violations
+    expect(
+      stats.recentActivity.find((a) => a.interactionId === 'aeg-5')?.message,
+    ).toBe('No violations detected (blocked)');
+    expect(
+      stats.recentActivity.find((a) => a.interactionId === 'aeg-4')?.message,
+    ).toBe('No violations detected (approved)');
+    expect(
+      stats.recentActivity.find((a) => a.interactionId === 'aeg-1')?.message,
+    ).toContain('(approved)');
   });
 
   it('formats short interaction IDs in full and truncates long external IDs', () => {

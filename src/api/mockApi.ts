@@ -280,7 +280,7 @@ export function computeDashboardStats(
       message:
         item.violations.length > 0
           ? `${item.violations[0].description} (${item.status})`
-          : `Clean interaction approved (${item.id})`,
+          : `No violations detected (${item.status})`,
     }));
 
   return {
