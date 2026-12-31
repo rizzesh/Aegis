@@ -194,7 +194,7 @@ export function Settings({ onNotify }: SettingsProps) {
             type="button"
             disabled={saving}
             onClick={() => void handleReset()}
-            className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-xl border border-aegis-border bg-aegis-surface px-3.5 py-2 text-xs font-medium text-slate-200 transition-colors hover:border-slate-600 hover:bg-aegis-elevated disabled:opacity-50 ${FOCUS_RING}`}
+            className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-xl border border-aegis-border bg-aegis-surface px-3.5 py-2 text-xs font-medium text-slate-200 transition-[background-color,border-color,transform] duration-150 hover:border-slate-600 hover:bg-aegis-elevated active:scale-[0.98] disabled:opacity-50 disabled:active:scale-100 motion-reduce:transition-none motion-reduce:active:scale-100 ${FOCUS_RING}`}
           >
             <RotateCcw className="h-4 w-4" aria-hidden="true" />
             <span>Reset Defaults</span>
@@ -203,7 +203,7 @@ export function Settings({ onNotify }: SettingsProps) {
             type="button"
             disabled={saving}
             onClick={() => void handleSave()}
-            className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-indigo-500 focus-visible:ring-offset-2 focus-visible:ring-offset-aegis-canvas disabled:opacity-50 ${FOCUS_RING}`}
+            className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2 text-xs font-medium text-white transition-[background-color,transform] duration-150 hover:bg-indigo-500 active:scale-[0.98] focus-visible:ring-offset-2 focus-visible:ring-offset-aegis-canvas disabled:opacity-50 disabled:active:scale-100 motion-reduce:transition-none motion-reduce:active:scale-100 ${FOCUS_RING}`}
           >
             <Save className="h-4 w-4" aria-hidden="true" />
             <span>{saving ? 'Saving...' : 'Save Changes'}</span>

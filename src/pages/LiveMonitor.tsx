@@ -206,7 +206,7 @@ export function LiveMonitor({ onNotify }: LiveMonitorProps) {
             type="button"
             onClick={() => void loadInteractions(true)}
             aria-label="Refresh interactions"
-            className="inline-flex min-h-[30px] items-center gap-1.5 rounded-full border border-aegis-border bg-aegis-surface px-3 py-1 text-xs font-medium text-slate-300 transition-colors hover:border-slate-600 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-transparent focus-visible:ring-2 focus-visible:ring-aegis-accent"
+            className="inline-flex min-h-[34px] items-center gap-1.5 rounded-full border border-aegis-border bg-aegis-surface px-3 py-1 text-xs font-medium text-slate-300 transition-[background-color,border-color,color,transform] duration-150 hover:border-slate-600 hover:text-white active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-transparent focus-visible:ring-2 focus-visible:ring-aegis-accent motion-reduce:transition-none motion-reduce:active:scale-100"
           >
             <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Refresh</span>

@@ -229,7 +229,7 @@ export function AuditLogs({ onNotify }: AuditLogsProps) {
           <button
             type="button"
             onClick={handleExportCsv}
-            className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-xl border border-aegis-border bg-aegis-surface px-3.5 py-2 text-xs font-medium text-slate-200 transition-colors hover:border-slate-600 hover:bg-aegis-elevated ${FOCUS_RING}`}
+            className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-xl border border-aegis-border bg-aegis-surface px-3.5 py-2 text-xs font-medium text-slate-200 transition-[background-color,border-color,transform] duration-150 hover:border-slate-600 hover:bg-aegis-elevated active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100 ${FOCUS_RING}`}
           >
             <FileSpreadsheet className="h-4 w-4 text-emerald-400" aria-hidden="true" />
             <span>Export CSV</span>
@@ -237,7 +237,7 @@ export function AuditLogs({ onNotify }: AuditLogsProps) {
           <button
             type="button"
             onClick={handleExportJson}
-            className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-xl bg-indigo-600 px-3.5 py-2 text-xs font-medium text-white transition-colors hover:bg-indigo-500 focus-visible:ring-offset-2 focus-visible:ring-offset-aegis-canvas ${FOCUS_RING}`}
+            className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-xl bg-indigo-600 px-3.5 py-2 text-xs font-medium text-white transition-[background-color,transform] duration-150 hover:bg-indigo-500 active:scale-[0.98] focus-visible:ring-offset-2 focus-visible:ring-offset-aegis-canvas motion-reduce:transition-none motion-reduce:active:scale-100 ${FOCUS_RING}`}
           >
             <FileJson className="h-4 w-4" aria-hidden="true" />
             <span>Export JSON</span>

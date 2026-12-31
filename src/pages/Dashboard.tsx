@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
-import { formatDistanceToNow } from 'date-fns';
+import { format } from 'date-fns';
+import { formatEventTime } from '../utils/formatEventTime';
 import {
   Activity,
   AlertTriangle,
@@ -126,7 +127,7 @@ export function Dashboard({ onNavigate }: DashboardProps) {
           <button
             type="button"
             onClick={() => onNavigate('monitor')}
-            className={`inline-flex min-h-[38px] items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-indigo-500 focus-visible:ring-offset-2 focus-visible:ring-offset-aegis-canvas ${FOCUS_RING}`}
+            className={`inline-flex min-h-[38px] items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2 text-sm font-medium text-white transition-[background-color,transform] duration-150 hover:bg-indigo-500 active:scale-[0.98] focus-visible:ring-offset-2 focus-visible:ring-offset-aegis-canvas motion-reduce:transition-none motion-reduce:active:scale-100 ${FOCUS_RING}`}
           >
             <span>Open Live Monitor</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -320,10 +321,11 @@ export function Dashboard({ onNavigate }: DashboardProps) {
                     {validDate && (
                       <time
                         dateTime={date.toISOString()}
+                        title={format(date, 'PPpp')}
                         className="inline-flex items-center gap-1"
                       >
                         <Clock className="h-3 w-3" aria-hidden="true" />
-                        {formatDistanceToNow(date, { addSuffix: true })}
+                        {formatEventTime(date)}
                       </time>
                     )}
                   </div>

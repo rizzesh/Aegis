@@ -57,15 +57,20 @@ export function ToastContainer({ toasts, onClose }: ToastContainerProps) {
               <motion.div
                 key={toast.id}
                 layout
-                initial={{ opacity: 0, y: 16, scale: 0.96 }}
+                initial={{ opacity: 0, y: 12, scale: 0.96 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, x: 24, scale: 0.96 }}
-                transition={{ duration: 0.2 }}
+                exit={{
+                  opacity: 0,
+                  y: 8,
+                  scale: 0.96,
+                  transition: { duration: 0.16, ease: [0.23, 1, 0.32, 1] },
+                }}
+                transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}
                 role={toast.type === 'error' ? 'alert' : 'status'}
                 aria-atomic="true"
                 className={`pointer-events-auto flex items-start gap-3 rounded-xl border ${style.border} bg-aegis-surface/95 p-3.5 shadow-xl backdrop-blur-md`}
               >
-                <div className={`mt-0.5 rounded-lg p-1.5 ${style.bg}`}>
+                <div className={`mt-0.5 shrink-0 rounded-lg p-1.5 ${style.bg}`}>
                   <Icon
                     className={`h-4 w-4 ${style.iconColor}`}
                     aria-hidden="true"

@@ -2,17 +2,82 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
 @layer base {
   html,
   body {
     background-color: #090d16;
     color: #f1f5f9;
     font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    caret-color: #818cf8;
+    scrollbar-width: thin;
+    scrollbar-color: #1e293b #090d16;
   }
 
   ::selection {
     background-color: rgba(99, 102, 241, 0.35);
     color: #ffffff;
+  }
+
+  button,
+  [role='button'],
+  a {
+    touch-action: manipulation;
+  }
+}
+
+/* Purposeful, subtle modal & drawer entrance transitions */
+@keyframes aegis-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes aegis-modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes aegis-drawer-in {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.aegis-backdrop-enter {
+  animation: aegis-fade-in 160ms var(--ease-out) both;
+}
+
+.aegis-modal-enter {
+  animation: aegis-modal-in 190ms var(--ease-out) both;
+}
+
+.aegis-drawer-enter {
+  animation: aegis-drawer-in 240ms var(--ease-drawer) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aegis-modal-enter,
+  .aegis-drawer-enter {
+    animation-name: aegis-fade-in;
+    animation-duration: 140ms;
   }
 }
 

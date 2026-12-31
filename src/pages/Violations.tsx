@@ -289,7 +289,7 @@ export function Violations({ onNotify }: ViolationsProps) {
           <button
             type="button"
             onClick={handleExportJson}
-            className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-xl bg-indigo-600 px-3.5 py-2 text-xs font-medium text-white transition-colors hover:bg-indigo-500 focus-visible:ring-offset-2 focus-visible:ring-offset-aegis-canvas ${FOCUS_RING}`}
+            className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-xl bg-indigo-600 px-3.5 py-2 text-xs font-medium text-white transition-[background-color,transform] duration-150 hover:bg-indigo-500 active:scale-[0.98] focus-visible:ring-offset-2 focus-visible:ring-offset-aegis-canvas motion-reduce:transition-none motion-reduce:active:scale-100 ${FOCUS_RING}`}
           >
             <Download className="h-4 w-4" aria-hidden="true" />
             <span>Export JSON</span>
@@ -299,9 +299,15 @@ export function Violations({ onNotify }: ViolationsProps) {
 
       <section
         aria-label="Severity breakdown"
-        className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5"
+        className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5"
       >
-        <StatsCard title="Total" value={counts.total} icon={ShieldAlert} accent="indigo" />
+        <StatsCard
+          title="Total"
+          value={counts.total}
+          icon={ShieldAlert}
+          accent="indigo"
+          className="col-span-2 sm:col-span-1"
+        />
         <StatsCard title="Critical" value={counts.critical} icon={AlertOctagon} accent="rose" />
         <StatsCard title="High" value={counts.high} icon={AlertTriangle} accent="amber" />
         <StatsCard title="Medium" value={counts.medium} icon={ShieldAlert} accent="cyan" />
@@ -486,13 +492,13 @@ export function Violations({ onNotify }: ViolationsProps) {
           aria-modal="true"
           aria-labelledby={modalTitleId}
           onClick={() => setSelected(null)}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
+          className="aegis-backdrop-enter fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
         >
           <div
             ref={dialogRef}
             tabIndex={-1}
             onClick={(event) => event.stopPropagation()}
-            className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-aegis-border bg-aegis-surface p-6 shadow-2xl"
+            className="aegis-modal-enter max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-aegis-border bg-aegis-surface p-6 shadow-2xl"
           >
             <div className="flex items-start justify-between gap-4 border-b border-aegis-border pb-4">
               <div>

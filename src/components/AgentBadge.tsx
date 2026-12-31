@@ -71,7 +71,7 @@ export function AgentBadge({
       <Icon className={size === 'md' ? 'h-3.5 w-3.5' : 'h-3 w-3'} aria-hidden="true" />
       <span>{agentName}</span>
       {action && (
-        <span className="ml-0.5 rounded bg-black/25 px-1 py-0.5 font-mono text-[10px] uppercase tracking-wide text-slate-200">
+        <span className="ml-0.5 rounded bg-black/25 px-1 py-0.5 font-mono text-[11px] uppercase tracking-wide text-slate-200">
           {action}
         </span>
       )}

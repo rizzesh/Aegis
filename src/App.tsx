@@ -129,10 +129,10 @@ function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="flex min-h-screen bg-aegis-canvas text-slate-100">
+      <div className="flex min-h-screen flex-col bg-aegis-canvas text-slate-100 lg:flex-row">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-indigo-600 focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-indigo-300"
+          className="fixed left-4 top-4 z-50 -translate-y-[200%] rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white outline outline-2 outline-offset-2 outline-indigo-300 transition-transform duration-150 ease-[var(--ease-out)] focus:translate-y-0 motion-reduce:transition-none"
         >
           Skip to main content
         </a>
@@ -145,7 +145,7 @@ function App() {
             ref={mainRef}
             id="main-content"
             tabIndex={-1}
-            className="mx-auto w-full max-w-7xl flex-1 p-6 outline-none lg:p-8"
+            className="mx-auto w-full max-w-7xl flex-1 p-4 outline-none sm:p-6 lg:p-8"
           >
             <PageErrorBoundary key={activeTab}>{renderPage()}</PageErrorBoundary>
           </main>

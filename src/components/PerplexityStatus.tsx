@@ -61,7 +61,7 @@ export function PerplexityStatus({
           <p className="text-sm font-medium text-slate-100">
             {isConnected ? 'Perplexity Fact-Checking Active' : 'Perplexity Not Configured'}
           </p>
-          <span className="rounded-full bg-black/25 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide">
+          <span className="rounded-full bg-black/25 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide">
             {badge}
           </span>
         </div>
