@@ -21,6 +21,7 @@ import type {
   LLMInteraction,
 } from '../types';
 import { downloadCsv, downloadJson } from '../utils/exportUtils';
+import { formatInteractionId } from '../utils/formatInteractionId';
 
 interface AuditLogsProps {
   onNotify?: (
@@ -415,7 +416,7 @@ export function AuditLogs({ onNotify }: AuditLogsProps) {
                     return (
                       <tr key={item.id} className="transition-colors hover:bg-white/[0.02]">
                         <td className="whitespace-nowrap px-4 py-3 font-mono text-xs text-slate-300">
-                          #{item.id.slice(-8)}
+                          #{formatInteractionId(item.id)}
                         </td>
                         <td className="whitespace-nowrap px-4 py-3 font-mono text-xs text-slate-400 tabular-nums">
                           {!Number.isNaN(date.getTime())
@@ -477,7 +478,7 @@ export function AuditLogs({ onNotify }: AuditLogsProps) {
                         <AgentBadge agentName={entry.agentName} action={entry.action} />
                       </td>
                       <td className="whitespace-nowrap px-4 py-3 font-mono text-xs text-slate-400">
-                        #{entry.interactionId.slice(-8)}
+                        #{formatInteractionId(entry.interactionId)}
                       </td>
                       <td className="max-w-md break-words px-4 py-3 text-xs text-slate-200">
                         {entry.details}

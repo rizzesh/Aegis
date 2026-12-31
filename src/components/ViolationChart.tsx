@@ -174,7 +174,7 @@ export function ViolationChart({
   if (chartModel.nonZero.length === 0) {
     return (
       <div
-        className={`rounded-2xl border border-aegis-border bg-aegis-surface p-5 ${className}`}
+        className={`min-w-0 overflow-hidden rounded-2xl border border-aegis-border bg-aegis-surface p-5 ${className}`}
       >
         {title && (
           <h3 className="mb-4 text-balance text-sm font-semibold text-slate-100">
@@ -194,7 +194,7 @@ export function ViolationChart({
 
   return (
     <div
-      className={`rounded-2xl border border-aegis-border bg-aegis-surface p-5 ${className}`}
+      className={`min-w-0 overflow-hidden rounded-2xl border border-aegis-border bg-aegis-surface p-5 ${className}`}
     >
       {title && (
         <h3 className="mb-4 text-balance text-sm font-semibold text-slate-100">
@@ -205,7 +205,7 @@ export function ViolationChart({
         style={{ height }}
         role="img"
         aria-label={chartModel.summary}
-        className="relative w-full"
+        className="relative w-full min-w-0 overflow-hidden"
       >
         {variant === 'doughnut' ? (
           <Doughnut data={chartModel.doughnutData} options={DOUGHNUT_OPTIONS} />
