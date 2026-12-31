@@ -29,7 +29,7 @@ const UNSAFE_HTML_PATTERNS: RegExp[] = [
  */
 export class InputSanitizer {
   static sanitize(input: string): string {
-    let cleaned = input.replace(/\u0000/g, '').trim();
+    let cleaned = input.split('\0').join('').trim();
     for (const pattern of UNSAFE_HTML_PATTERNS) {
       cleaned = cleaned.replace(pattern, '');
     }

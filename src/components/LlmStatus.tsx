@@ -1,4 +1,5 @@
 import { AlertTriangle, CheckCircle2, Cpu, type LucideIcon } from 'lucide-react';
+import { getLlmConfig, isLlmConfigured } from '../lib/llmClient';
 import type { LLMCallResult } from '../types';
 
 type LlmState = 'live' | 'fallback' | 'mock';
@@ -44,10 +45,6 @@ const STATE_STYLES: Record<
   },
 };
 
-function readEnv(value: unknown): string {
-  return typeof value === 'string' ? value.trim() : '';
-}
-
 export function LlmStatus({
   compact = false,
   source,
@@ -55,10 +52,8 @@ export function LlmStatus({
   error,
   className = '',
 }: LlmStatusProps) {
-  const envUrl = readEnv(import.meta.env.VITE_LLM_API_URL);
-  const envKey = readEnv(import.meta.env.VITE_LLM_API_KEY);
-  const envModel = readEnv(import.meta.env.VITE_LLM_MODEL);
-  const configured = Boolean(envUrl && envKey);
+  const { model: envModel } = getLlmConfig();
+  const configured = isLlmConfigured();
   const activeModel = model?.trim() || envModel || 'configured endpoint';
   const normalizedError = error?.trim();
 
@@ -108,7 +103,7 @@ export function LlmStatus({
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-2">
           <p className="text-sm font-medium text-slate-100">{config.label}</p>
-          <span className="rounded-full bg-black/25 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide">
+          <span className="rounded-full bg-black/25 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide">
             {config.badge}
           </span>
         </div>

@@ -2,7 +2,9 @@
  * Client-side CSV and JSON export utilities for audit logs and violation reports.
  */
 export function escapeCsvCell(value: unknown): string {
-  const str = value === null || value === undefined ? '' : String(value);
+  const raw = value === null || value === undefined ? '' : String(value);
+  const isPlainNumber = /^-?\d+(\.\d+)?$/.test(raw);
+  const str = !isPlainNumber && /^[=+\-@\t\r]/.test(raw) ? `'${raw}` : raw;
   if (/[",\n\r]/.test(str)) {
     return `"${str.replace(/"/g, '""')}"`;
   }
