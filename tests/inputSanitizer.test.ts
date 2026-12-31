@@ -8,11 +8,16 @@ describe('InputSanitizer', () => {
 
   it('removes script, iframe, object, embed, javascript: and inline event handlers', () => {
     const dirty =
-      'Safe <script>alert(1)</script><iframe src="x"></iframe><embed src="y"><object>z</object> onclick=evil() javascript:void(0) text';
+      'Safe <script>alert(1)</script><iframe src="x"></iframe><embed src="y"><object>z</object> onclick=evil() onerror=boom() onload=bad() javascript:void(0) text';
     const cleaned = InputSanitizer.sanitize(dirty);
-    expect(cleaned).not.toMatch(/<script|<iframe|<embed|<object|javascript:|onclick=/i);
+    expect(cleaned).not.toMatch(/<script|<iframe|<embed|<object|javascript:|onclick=|onerror=|onload=/i);
     expect(cleaned).toContain('Safe');
     expect(cleaned).toContain('text');
+  });
+
+  it('preserves ordinary prose tokens starting with "on" followed by "="', () => {
+    const prompt = 'Check if online=true, only=false, once=1, and ongoing=yes.';
+    expect(InputSanitizer.sanitize(prompt)).toBe(prompt);
   });
 
   it('preserves ordinary punctuation for policy evaluation', () => {

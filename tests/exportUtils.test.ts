@@ -10,9 +10,12 @@ describe('exportUtils', () => {
 
   it('neutralizes CSV formula injection while preserving plain numbers', () => {
     expect(escapeCsvCell('=SUM(A1:A2)')).toBe("'=SUM(A1:A2)");
+    expect(escapeCsvCell('  =SUM(A1:A2)')).toBe("'  =SUM(A1:A2)");
+    expect(escapeCsvCell(' +CMD()')).toBe("' +CMD()");
     expect(escapeCsvCell('+CMD()')).toBe("'+CMD()");
     expect(escapeCsvCell('@foo')).toBe("'@foo");
     expect(escapeCsvCell('-42')).toBe('-42');
+    expect(escapeCsvCell(-1e-5)).toBe('-0.00001');
     expect(escapeCsvCell('-3.14')).toBe('-3.14');
     expect(escapeCsvCell('-dangerous()')).toBe("'-dangerous()");
   });
