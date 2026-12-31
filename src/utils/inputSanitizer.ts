@@ -20,7 +20,7 @@ const UNSAFE_HTML_PATTERNS: RegExp[] = [
   /<object\b[^>]*>[\s\S]*?<\/object>/gi,
   /<embed\b[^>]*>/gi,
   /javascript\s*:/gi,
-  /\bon\w+\s*=/gi,
+  /\bon(?:abort|animation\w+|auxclick|beforeinput|blur|canplay\w*|change|click|close|contextmenu|copy|cut|dblclick|drag\w*|drop|ended|error|focus\w*|input|invalid|key\w+|load\w*|mouse\w*|paste|pause|play\w*|pointer\w*|progress|reset|resize|scroll|search|seek\w*|select\w*|submit|toggle|touch\w+|transition\w*|unload|wheel)\s*=/gi,
 ];
 
 /**

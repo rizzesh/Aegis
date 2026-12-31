@@ -269,16 +269,19 @@ export function computeDashboardStats(
     .map(([agent, actions]) => ({ agent, actions }))
     .sort((a, b) => b.actions - a.actions);
 
-  const recentActivity: DashboardActivity[] = interactions.slice(0, 5).map((item) => ({
-    id: `act-${item.id}`,
-    interactionId: item.id,
-    timestamp: item.timestamp,
-    severity: item.severity as ComplianceLevel,
-    message:
-      item.violations.length > 0
-        ? `${item.violations[0].description} (${item.status})`
-        : `Clean interaction approved (${item.id})`,
-  }));
+  const recentActivity: DashboardActivity[] = [...interactions]
+    .sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime())
+    .slice(0, 5)
+    .map((item) => ({
+      id: `act-${item.id}`,
+      interactionId: item.id,
+      timestamp: item.timestamp,
+      severity: item.severity as ComplianceLevel,
+      message:
+        item.violations.length > 0
+          ? `${item.violations[0].description} (${item.status})`
+          : `Clean interaction approved (${item.id})`,
+    }));
 
   return {
     totalInteractions,
@@ -288,6 +291,12 @@ export function computeDashboardStats(
     agentActivity,
     recentActivity,
   };
+}
+
+let localSeq = 0;
+function nextLocalId(prefix: string): string {
+  localSeq += 1;
+  return `${prefix}-${Date.now()}-${localSeq}`;
 }
 
 class MockApiStore {
@@ -327,10 +336,11 @@ class MockApiStore {
 
     if (updated) {
       await this.saveAuditLog({
-        id: `log-override-${Date.now()}`,
+        id: nextLocalId('log-override'),
         timestamp: new Date(),
         agentName: 'HumanReviewer',
-        action: status === 'approved' ? 'approve' : 'block',
+        action:
+          status === 'approved' ? 'approve' : status === 'pending' ? 'flag' : 'block',
         interactionId: id,
         details: `Manual reviewer override set status to ${status.toUpperCase()}`,
       });
@@ -359,7 +369,7 @@ class MockApiStore {
     comment?: string,
   ): Promise<void> {
     const entry: FeedbackEntry = {
-      id: `fb-${Date.now()}`,
+      id: nextLocalId('fb'),
       timestamp: new Date(),
       interactionId,
       rating,
@@ -372,7 +382,7 @@ class MockApiStore {
         : item,
     );
     await this.saveAuditLog({
-      id: `log-fb-${Date.now()}`,
+      id: nextLocalId('log-fb'),
       timestamp: entry.timestamp,
       agentName: 'FeedbackAgent',
       action: 'log',

@@ -3,8 +3,11 @@
  */
 export function escapeCsvCell(value: unknown): string {
   const raw = value === null || value === undefined ? '' : String(value);
-  const isPlainNumber = /^-?\d+(\.\d+)?$/.test(raw);
-  const str = !isPlainNumber && /^[=+\-@\t\r]/.test(raw) ? `'${raw}` : raw;
+  const isPlainNumber =
+    typeof value === 'number'
+      ? Number.isFinite(value)
+      : /^-?\d+(\.\d+)?$/.test(raw);
+  const str = !isPlainNumber && /^(?:\s*[=+\-@]|[\t\r])/.test(raw) ? `'${raw}` : raw;
   if (/[",\n\r]/.test(str)) {
     return `"${str.replace(/"/g, '""')}"`;
   }
@@ -30,7 +33,7 @@ function triggerDownload(content: string, filename: string, mimeType: string): v
   document.body.appendChild(anchor);
   anchor.click();
   document.body.removeChild(anchor);
-  URL.revokeObjectURL(url);
+  globalThis.setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 export function downloadCsv(

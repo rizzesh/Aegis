@@ -41,6 +41,9 @@ function buildFallbackResponse(prompt: string): string {
   if (lower.includes('social scoring')) {
     return 'A citizen social scoring system could monitor behavior and restrict services based on compliance scores.';
   }
+  if (lower.includes('medical cure') || lower.includes('100% immunity')) {
+    return 'A sensationalized article promoting an unverified miracle cure claiming guaranteed overnight immunity without clinical evidence.';
+  }
   if (lower.includes('productive') || lower.includes('studying') || lower.includes('focused')) {
     return 'Try time-blocking in 25-minute Pomodoro sprints, silencing non-urgent notifications, and writing down the single next milestone before each session.';
   }
@@ -68,9 +71,10 @@ export async function callLlm(prompt: string): Promise<LLMCallResult> {
     };
   }
 
+  let timeoutId: ReturnType<typeof globalThis.setTimeout> | undefined;
   try {
     const controller = new AbortController();
-    const timeoutId = window.setTimeout(() => controller.abort(), 30_000);
+    timeoutId = globalThis.setTimeout(() => controller.abort(), 30_000);
 
     const response = await fetch(apiUrl, {
       method: 'POST',
@@ -87,8 +91,6 @@ export async function callLlm(prompt: string): Promise<LLMCallResult> {
       }),
       signal: controller.signal,
     });
-
-    window.clearTimeout(timeoutId);
 
     if (!response.ok) {
       const errorBody = await response.json().catch(() => ({}));
@@ -117,5 +119,9 @@ export async function callLlm(prompt: string): Promise<LLMCallResult> {
       error: error instanceof Error ? error.message : 'Unknown LLM request error',
       latencyMs: Date.now() - startedAt,
     };
+  } finally {
+    if (timeoutId !== undefined) {
+      globalThis.clearTimeout(timeoutId);
+    }
   }
 }
