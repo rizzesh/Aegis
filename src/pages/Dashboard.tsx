@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { format } from 'date-fns';
 import { formatEventTime } from '../utils/formatEventTime';
+import { formatInteractionId } from '../utils/formatInteractionId';
 import {
   Activity,
   AlertTriangle,
@@ -218,7 +219,7 @@ export function Dashboard({ onNavigate }: DashboardProps) {
       </section>
 
       <div className="grid gap-6 xl:grid-cols-3">
-        <section aria-labelledby="violation-analysis-heading" className="xl:col-span-2">
+        <section aria-labelledby="violation-analysis-heading" className="min-w-0 xl:col-span-2">
           <h2
             id="violation-analysis-heading"
             className="mb-3 text-sm font-semibold text-slate-100"
@@ -234,7 +235,7 @@ export function Dashboard({ onNavigate }: DashboardProps) {
 
         <section
           aria-labelledby="active-agents-heading"
-          className="rounded-2xl border border-aegis-border bg-aegis-surface p-5"
+          className="min-w-0 rounded-2xl border border-aegis-border bg-aegis-surface p-5"
         >
           <div className="mb-4 flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
@@ -342,7 +343,7 @@ export function Dashboard({ onNavigate }: DashboardProps) {
                   </div>
                   <div className="flex items-center gap-3 text-xs text-slate-400">
                     <span className="font-mono text-[11px]">
-                      #{item.interactionId.slice(-8)}
+                      #{formatInteractionId(item.interactionId)}
                     </span>
                     {validDate && (
                       <time

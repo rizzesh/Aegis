@@ -15,6 +15,7 @@ import type {
   InteractionStatus,
   LLMInteraction,
 } from '../types';
+import { formatInteractionId } from '../utils/formatInteractionId';
 import { rateLimiter } from '../utils/rateLimiter';
 
 interface LiveMonitorProps {
@@ -155,7 +156,7 @@ export function LiveMonitor({ onNotify }: LiveMonitorProps) {
     onNotify?.(
       'success',
       `Status set to ${status}`,
-      `Override recorded for #${interactionId.slice(-8)}.`,
+      `Override recorded for #${formatInteractionId(interactionId)}.`,
     );
   };
 

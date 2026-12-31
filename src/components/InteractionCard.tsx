@@ -1,6 +1,7 @@
 import { useId, useState } from 'react';
 import { format } from 'date-fns';
 import { formatEventTime } from '../utils/formatEventTime';
+import { formatInteractionId } from '../utils/formatInteractionId';
 import {
   AlertTriangle,
   CheckCircle2,
@@ -93,7 +94,7 @@ export function InteractionCard({
   const timestamp = toDate(interaction.timestamp);
   const hasValidDate = !Number.isNaN(timestamp.getTime());
   const currentRating = interaction.userFeedback?.rating;
-  const shortId = interaction.id.slice(-8);
+  const shortId = formatInteractionId(interaction.id);
 
   const runAction = async (task: () => void | Promise<void>) => {
     if (pendingAction) return;

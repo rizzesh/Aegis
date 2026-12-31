@@ -241,7 +241,7 @@ export function computeDashboardStats(
 ): DashboardStats {
   const totalInteractions = interactions.length;
   const flaggedInteractions = interactions.filter(
-    (i) => i.status === 'blocked' || i.status === 'pending' || i.violations.length > 0,
+    (i) => i.status === 'blocked' || i.status === 'pending',
   ).length;
 
   const allSeverities = interactions.flatMap((i) => i.violations.map((v) => v.severity));

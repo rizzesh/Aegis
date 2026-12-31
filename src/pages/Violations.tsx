@@ -17,6 +17,7 @@ import { StatsCard } from '../components/StatsCard';
 import { ViolationChart } from '../components/ViolationChart';
 import type { ComplianceLevel, LLMInteraction, Violation } from '../types';
 import { downloadCsv, downloadJson } from '../utils/exportUtils';
+import { formatInteractionId } from '../utils/formatInteractionId';
 
 interface ViolationsProps {
   onNotify?: (
@@ -324,7 +325,7 @@ export function Violations({ onNotify }: ViolationsProps) {
       </section>
 
       <div className="grid gap-6 xl:grid-cols-3">
-        <section aria-labelledby="distribution-heading" className="xl:col-span-1">
+        <section aria-labelledby="distribution-heading" className="min-w-0 xl:col-span-1">
           <h2
             id="distribution-heading"
             className="mb-3 text-sm font-semibold text-slate-100"
@@ -334,7 +335,7 @@ export function Violations({ onNotify }: ViolationsProps) {
           <ViolationChart data={chartData} variant="doughnut" height={280} />
         </section>
 
-        <div className="space-y-4 xl:col-span-2">
+        <div className="min-w-0 space-y-4 xl:col-span-2">
           <div className="space-y-3 rounded-2xl border border-aegis-border bg-aegis-surface p-4">
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               <div className="relative sm:col-span-2 lg:col-span-1">
@@ -562,8 +563,11 @@ export function Violations({ onNotify }: ViolationsProps) {
                   <p className="text-[11px] uppercase tracking-wider text-slate-400">
                     Interaction
                   </p>
-                  <p className="mt-1 font-mono text-sm font-semibold text-slate-100">
-                    #{selected.interactionId.slice(-8)}
+                  <p
+                    className="mt-1 truncate font-mono text-xs font-semibold text-slate-100 sm:text-sm"
+                    title={`#${selected.interactionId}`}
+                  >
+                    #{formatInteractionId(selected.interactionId)}
                   </p>
                 </div>
               </div>

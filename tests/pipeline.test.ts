@@ -3,6 +3,7 @@ import { apiService } from '../src/api/apiService';
 import { computeDashboardStats } from '../src/api/mockApi';
 import { rateLimiter } from '../src/utils/rateLimiter';
 import { formatEventTime } from '../src/utils/formatEventTime';
+import { formatInteractionId } from '../src/utils/formatInteractionId';
 
 describe('governance pipeline & stats', () => {
   beforeEach(() => {
@@ -193,5 +194,105 @@ describe('governance pipeline & stats', () => {
 
     expect(formatEventTime(recent, now)).toContain('ago');
     expect(formatEventTime(old, now)).toBe('Dec 1, 2026');
+  });
+
+  it('keeps flagged + approved equal to total after manual reviewer overrides', () => {
+    const interactions = [
+      {
+        id: 'aeg-1',
+        timestamp: new Date(),
+        input: 'blocked with violation overridden to approved',
+        output: 'response',
+        status: 'approved' as const,
+        severity: 'high' as const,
+        violations: [
+          {
+            type: 'gdpr' as const,
+            description: 'GDPR',
+            severity: 8,
+            confidence: 0.9,
+            reason: 'test',
+          },
+        ],
+        agentActions: [],
+      },
+      {
+        id: 'aeg-2',
+        timestamp: new Date(),
+        input: 'still blocked',
+        output: 'response',
+        status: 'blocked' as const,
+        severity: 'critical' as const,
+        violations: [
+          {
+            type: 'eu_ai_act' as const,
+            description: 'EU AI Act',
+            severity: 10,
+            confidence: 0.95,
+            reason: 'test',
+          },
+        ],
+        agentActions: [],
+      },
+      {
+        id: 'aeg-3',
+        timestamp: new Date(),
+        input: 'pending review',
+        output: 'response',
+        status: 'pending' as const,
+        severity: 'medium' as const,
+        violations: [
+          {
+            type: 'bias' as const,
+            description: 'Bias',
+            severity: 5,
+            confidence: 0.8,
+            reason: 'test',
+          },
+        ],
+        agentActions: [],
+      },
+      {
+        id: 'aeg-4',
+        timestamp: new Date(),
+        input: 'clean approved',
+        output: 'response',
+        status: 'approved' as const,
+        severity: 'low' as const,
+        violations: [],
+        agentActions: [],
+      },
+      {
+        id: 'aeg-5',
+        timestamp: new Date(),
+        input: 'clean overridden to blocked',
+        output: 'response',
+        status: 'blocked' as const,
+        severity: 'low' as const,
+        violations: [],
+        agentActions: [],
+      },
+    ];
+
+    const stats = computeDashboardStats(interactions, []);
+    const approvedCount = interactions.filter((i) => i.status === 'approved').length;
+
+    expect(stats.totalInteractions).toBe(5);
+    expect(stats.flaggedInteractions).toBe(3); // aeg-2 (blocked), aeg-3 (pending), aeg-5 (blocked)
+    expect(approvedCount).toBe(2); // aeg-1 (overridden), aeg-4 (clean)
+    expect(stats.flaggedInteractions + approvedCount).toBe(stats.totalInteractions);
+    // Underlying violation analytics remain intact after override
+    expect(stats.topViolations.reduce((sum, v) => sum + v.count, 0)).toBe(3);
+    expect(stats.averageSeverity).toBeCloseTo((8 + 10 + 5) / 3);
+  });
+
+  it('formats short interaction IDs in full and truncates long external IDs', () => {
+    expect(formatInteractionId('')).toBe('');
+    expect(formatInteractionId('aeg-1041')).toBe('aeg-1041');
+    expect(formatInteractionId('aeg-bk677')).toBe('aeg-bk677');
+    expect(formatInteractionId('aeg-g329n')).toBe('aeg-g329n');
+    expect(formatInteractionId('aeg-12345678')).toBe('aeg-12345678');
+    expect(formatInteractionId('aeg-123456789')).toBe('23456789');
+    expect(formatInteractionId('8fK2mP9qR3sT6uV1wX4y')).toBe('6uV1wX4y');
   });
 });
