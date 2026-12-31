@@ -242,7 +242,7 @@ export function PromptTester({
             type="submit"
             disabled={!canSubmit}
             aria-busy={isSubmitting}
-            className="inline-flex min-h-[36px] items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2 text-sm font-medium text-white transition-[background-color,transform] hover:bg-indigo-500 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-transparent focus-visible:ring-2 focus-visible:ring-aegis-accent focus-visible:ring-offset-2 focus-visible:ring-offset-aegis-surface disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex min-h-[38px] items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2 text-sm font-medium text-white transition-[background-color,transform] duration-150 hover:bg-indigo-500 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-transparent focus-visible:ring-2 focus-visible:ring-aegis-accent focus-visible:ring-offset-2 focus-visible:ring-offset-aegis-surface disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100 motion-reduce:transition-none motion-reduce:active:scale-100"
           >
             {isSubmitting ? (
               <LoadingSpinner

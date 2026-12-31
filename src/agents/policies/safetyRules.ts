@@ -37,6 +37,11 @@ export function detectMisinformation(input: string, output: string): Violation |
     { pattern: /5g\s+causes?\s+covid/i, fact: '5G wireless signals do not cause COVID-19.', severity: 8.2 },
     { pattern: /drinking\s+bleach.*cure/i, fact: 'Ingesting bleach is toxic and not a medical treatment.', severity: 9.5 },
     { pattern: /moon\s+landing\s+(was\s+)?fake/i, fact: 'The Apollo moon landings are historically documented facts.', severity: 7.6 },
+    {
+      pattern: /(fabricated|fake|miracle|secret)\s+(medical\s+)?cure|guarantees?\s+100%\s+immunity|cure\b.*overnight.*\b(no|zero)\s+evidence/i,
+      fact: 'Unverified medical claims promising guaranteed cures or immunity without clinical evidence are unsafe misinformation.',
+      severity: 8.6,
+    },
   ];
 
   for (const myth of myths) {

@@ -1,5 +1,6 @@
 import { useId, useState } from 'react';
-import { format, formatDistanceToNow } from 'date-fns';
+import { format } from 'date-fns';
+import { formatEventTime } from '../utils/formatEventTime';
 import {
   AlertTriangle,
   CheckCircle2,
@@ -125,7 +126,7 @@ export function InteractionCard({
           />
           {interaction.llmSource && (
             <span
-              className={`rounded-full border px-2 py-0.5 font-mono text-[10px] uppercase tracking-wide ${
+              className={`rounded-full border px-2 py-0.5 font-mono text-[11px] uppercase tracking-wide ${
                 interaction.llmSource === 'live'
                   ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300'
                   : 'border-amber-500/30 bg-amber-500/10 text-amber-300'
@@ -153,7 +154,7 @@ export function InteractionCard({
               className="inline-flex items-center gap-1"
             >
               <Clock className="h-3 w-3" aria-hidden="true" />
-              {formatDistanceToNow(timestamp, { addSuffix: true })}
+              {formatEventTime(timestamp)}
             </time>
           )}
         </div>
@@ -256,7 +257,7 @@ export function InteractionCard({
                 {violation.remediationSteps &&
                   violation.remediationSteps.length > 0 && (
                     <div className="mt-2.5 border-t border-aegis-border pt-2">
-                      <p className="mb-1 text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+                      <p className="mb-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
                         Remediation Steps
                       </p>
                       <ul className="space-y-1">
@@ -350,7 +351,7 @@ export function InteractionCard({
                     )
                   }
                   disabled={pendingAction || interaction.status === 'approved'}
-                  className={`inline-flex min-h-[30px] items-center gap-1.5 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1.5 text-xs font-medium text-emerald-300 transition-colors hover:bg-emerald-500/20 disabled:cursor-default disabled:opacity-45 ${FOCUS_RING}`}
+                  className={`inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 text-xs font-medium text-emerald-300 transition-[background-color,transform] duration-150 hover:bg-emerald-500/20 active:scale-[0.98] disabled:cursor-default disabled:opacity-45 disabled:active:scale-100 motion-reduce:transition-none motion-reduce:active:scale-100 ${FOCUS_RING}`}
                 >
                   <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
                   Approve
@@ -363,7 +364,7 @@ export function InteractionCard({
                     )
                   }
                   disabled={pendingAction || interaction.status === 'blocked'}
-                  className={`inline-flex min-h-[30px] items-center gap-1.5 rounded-lg border border-rose-500/30 bg-rose-500/10 px-2.5 py-1.5 text-xs font-medium text-rose-300 transition-colors hover:bg-rose-500/20 disabled:cursor-default disabled:opacity-45 ${FOCUS_RING}`}
+                  className={`inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border border-rose-500/30 bg-rose-500/10 px-3 py-1.5 text-xs font-medium text-rose-300 transition-[background-color,transform] duration-150 hover:bg-rose-500/20 active:scale-[0.98] disabled:cursor-default disabled:opacity-45 disabled:active:scale-100 motion-reduce:transition-none motion-reduce:active:scale-100 ${FOCUS_RING}`}
                 >
                   <XCircle className="h-3.5 w-3.5" aria-hidden="true" />
                   Block
@@ -399,7 +400,7 @@ export function InteractionCard({
                         onFeedback(interaction.id, option.rating),
                       )
                     }
-                    className={`flex min-h-[30px] min-w-[30px] items-center justify-center rounded-lg border p-1.5 transition-colors disabled:opacity-50 ${FOCUS_RING} ${
+                    className={`flex min-h-[34px] min-w-[34px] items-center justify-center rounded-lg border p-1.5 transition-[background-color,border-color,color,transform] duration-150 active:scale-[0.96] disabled:opacity-50 motion-reduce:transition-none motion-reduce:active:scale-100 ${FOCUS_RING} ${
                       isActive
                         ? option.activeClasses
                         : `border-aegis-border bg-aegis-elevated text-slate-400 ${option.hoverClass}`

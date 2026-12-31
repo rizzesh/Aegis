@@ -35,6 +35,22 @@ function toDate(value: unknown): Date {
   return new Date();
 }
 
+function stripUndefined<T>(value: T): T {
+  if (Array.isArray(value)) {
+    return value.map((item) => stripUndefined(item)) as unknown as T;
+  }
+  if (value !== null && typeof value === 'object' && Object.getPrototypeOf(value) === Object.prototype) {
+    const cleaned: Record<string, unknown> = {};
+    for (const [k, v] of Object.entries(value)) {
+      if (v !== undefined) {
+        cleaned[k] = stripUndefined(v);
+      }
+    }
+    return cleaned as T;
+  }
+  return value;
+}
+
 class FirestoreService {
   isConfigured(): boolean {
     return isFirebaseConfigured() && Boolean(db);
@@ -56,7 +72,7 @@ class FirestoreService {
           }
         : null,
     };
-    const ref = await addDoc(collection(db, 'interactions'), payload);
+    const ref = await addDoc(collection(db, 'interactions'), stripUndefined(payload));
     return ref.id;
   }
 
@@ -108,10 +124,13 @@ class FirestoreService {
 
   async saveAuditLog(entry: AuditLogEntry): Promise<void> {
     if (!db) throw new Error('Firestore not configured');
-    await addDoc(collection(db, 'auditLogs'), {
-      ...entry,
-      timestamp: Timestamp.fromDate(entry.timestamp),
-    });
+    await addDoc(
+      collection(db, 'auditLogs'),
+      stripUndefined({
+        ...entry,
+        timestamp: Timestamp.fromDate(entry.timestamp),
+      }),
+    );
   }
 
   async getAuditLogs(): Promise<AuditLogEntry[]> {
@@ -130,10 +149,13 @@ class FirestoreService {
 
   async saveFeedback(entry: FeedbackEntry): Promise<void> {
     if (!db) throw new Error('Firestore not configured');
-    await addDoc(collection(db, 'feedback'), {
-      ...entry,
-      timestamp: Timestamp.fromDate(entry.timestamp),
-    });
+    await addDoc(
+      collection(db, 'feedback'),
+      stripUndefined({
+        ...entry,
+        timestamp: Timestamp.fromDate(entry.timestamp),
+      }),
+    );
   }
 
   async getFeedback(): Promise<FeedbackEntry[]> {

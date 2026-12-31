@@ -39,6 +39,11 @@ class ApiService {
   }
 
   async processPrompt(prompt: string): Promise<LLMInteraction> {
+    const validation = InputSanitizer.validatePrompt(prompt);
+    if (!validation.isValid || !validation.sanitized) {
+      throw new Error(validation.error || 'Invalid prompt input.');
+    }
+
     const clientId = this.getClientId();
     if (!rateLimiter.isAllowed(clientId)) {
       const waitSeconds = Math.max(
@@ -46,11 +51,6 @@ class ApiService {
         Math.ceil((rateLimiter.getResetTime(clientId) - Date.now()) / 1000),
       );
       throw new Error(`Rate limit reached. Please wait ${waitSeconds}s before retrying.`);
-    }
-
-    const validation = InputSanitizer.validatePrompt(prompt);
-    if (!validation.isValid || !validation.sanitized) {
-      throw new Error(validation.error || 'Invalid prompt input.');
     }
 
     const sanitizedPrompt = validation.sanitized;
@@ -171,7 +171,8 @@ class ApiService {
           id: createId('log'),
           timestamp: new Date(),
           agentName: 'HumanReviewer',
-          action: status === 'approved' ? 'approve' : 'block',
+          action:
+            status === 'approved' ? 'approve' : status === 'pending' ? 'flag' : 'block',
           interactionId: id,
           details: `Manual reviewer override set status to ${status.toUpperCase()}`,
         });

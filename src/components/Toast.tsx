@@ -1,4 +1,4 @@
-import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
   AlertTriangle,
   CheckCircle2,
@@ -46,56 +46,59 @@ const TOAST_STYLES: Record<
 
 export function ToastContainer({ toasts, onClose }: ToastContainerProps) {
   return (
-    <MotionConfig reducedMotion="user">
-      <div className="pointer-events-none fixed bottom-4 right-4 z-50 flex w-full max-w-sm flex-col gap-2.5 px-4 sm:px-0">
-        <AnimatePresence initial={false}>
-          {toasts.map((toast) => {
-            const style = TOAST_STYLES[toast.type];
-            const Icon = style.icon;
+    <div className="pointer-events-none fixed inset-x-4 bottom-4 z-50 flex flex-col gap-2.5 sm:inset-x-auto sm:right-4 sm:w-full sm:max-w-sm">
+      <AnimatePresence initial={false}>
+        {toasts.map((toast) => {
+          const style = TOAST_STYLES[toast.type];
+          const Icon = style.icon;
 
-            return (
-              <motion.div
-                key={toast.id}
-                layout
-                initial={{ opacity: 0, y: 16, scale: 0.96 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, x: 24, scale: 0.96 }}
-                transition={{ duration: 0.2 }}
-                role={toast.type === 'error' ? 'alert' : 'status'}
-                aria-atomic="true"
-                className={`pointer-events-auto flex items-start gap-3 rounded-xl border ${style.border} bg-aegis-surface/95 p-3.5 shadow-xl backdrop-blur-md`}
-              >
-                <div className={`mt-0.5 rounded-lg p-1.5 ${style.bg}`}>
-                  <Icon
-                    className={`h-4 w-4 ${style.iconColor}`}
-                    aria-hidden="true"
-                  />
-                </div>
+          return (
+            <motion.div
+              key={toast.id}
+              layout
+              initial={{ opacity: 0, y: 12, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{
+                opacity: 0,
+                y: 8,
+                scale: 0.96,
+                transition: { duration: 0.16, ease: [0.23, 1, 0.32, 1] },
+              }}
+              transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}
+              role={toast.type === 'error' ? 'alert' : 'status'}
+              aria-atomic="true"
+              className={`pointer-events-auto flex items-start gap-3 rounded-xl border ${style.border} bg-aegis-surface/95 p-3.5 shadow-xl backdrop-blur-md`}
+            >
+              <div className={`mt-0.5 shrink-0 rounded-lg p-1.5 ${style.bg}`}>
+                <Icon
+                  className={`h-4 w-4 ${style.iconColor}`}
+                  aria-hidden="true"
+                />
+              </div>
 
-                <div className="min-w-0 flex-1">
-                  <p className="text-sm font-medium text-slate-100">
-                    {toast.title}
+              <div className="min-w-0 flex-1">
+                <p className="text-sm font-medium text-slate-100">
+                  {toast.title}
+                </p>
+                {toast.message && (
+                  <p className="mt-0.5 text-pretty text-xs leading-relaxed text-slate-400">
+                    {toast.message}
                   </p>
-                  {toast.message && (
-                    <p className="mt-0.5 text-pretty text-xs leading-relaxed text-slate-400">
-                      {toast.message}
-                    </p>
-                  )}
-                </div>
+                )}
+              </div>
 
-                <button
-                  type="button"
-                  onClick={() => onClose(toast.id)}
-                  aria-label="Dismiss notification"
-                  className="flex min-h-[28px] min-w-[28px] items-center justify-center rounded-md p-1.5 text-slate-400 transition-colors hover:bg-slate-800 hover:text-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-transparent focus-visible:ring-2 focus-visible:ring-aegis-accent"
-                >
-                  <X className="h-3.5 w-3.5" aria-hidden="true" />
-                </button>
-              </motion.div>
-            );
-          })}
-        </AnimatePresence>
-      </div>
-    </MotionConfig>
+              <button
+                type="button"
+                onClick={() => onClose(toast.id)}
+                aria-label="Dismiss notification"
+                className="flex min-h-[32px] min-w-[32px] shrink-0 items-center justify-center rounded-md p-1.5 text-slate-400 transition-[background-color,color,transform] duration-150 hover:bg-slate-800 hover:text-slate-100 active:scale-[0.96] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-transparent focus-visible:ring-2 focus-visible:ring-aegis-accent motion-reduce:transition-none motion-reduce:active:scale-100"
+              >
+                <X className="h-3.5 w-3.5" aria-hidden="true" />
+              </button>
+            </motion.div>
+          );
+        })}
+      </AnimatePresence>
+    </div>
   );
 }

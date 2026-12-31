@@ -2,7 +2,12 @@
  * Client-side CSV and JSON export utilities for audit logs and violation reports.
  */
 export function escapeCsvCell(value: unknown): string {
-  const str = value === null || value === undefined ? '' : String(value);
+  const raw = value === null || value === undefined ? '' : String(value);
+  const isPlainNumber =
+    typeof value === 'number'
+      ? Number.isFinite(value)
+      : /^-?\d+(\.\d+)?$/.test(raw);
+  const str = !isPlainNumber && /^(?:\s*[=+\-@]|[\t\r])/.test(raw) ? `'${raw}` : raw;
   if (/[",\n\r]/.test(str)) {
     return `"${str.replace(/"/g, '""')}"`;
   }
@@ -28,7 +33,7 @@ function triggerDownload(content: string, filename: string, mimeType: string): v
   document.body.appendChild(anchor);
   anchor.click();
   document.body.removeChild(anchor);
-  URL.revokeObjectURL(url);
+  globalThis.setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 export function downloadCsv(
