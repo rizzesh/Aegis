@@ -16,7 +16,6 @@ import { AgentBadge } from '../components/AgentBadge';
 import { EmptyState } from '../components/EmptyState';
 import { FirebaseStatus } from '../components/FirebaseStatus';
 import { LlmStatus } from '../components/LlmStatus';
-import { LoadingSpinner } from '../components/LoadingSpinner';
 import { PerplexityStatus } from '../components/PerplexityStatus';
 import { SafetyBadge } from '../components/SafetyBadge';
 import { StatsCard } from '../components/StatsCard';
@@ -99,8 +98,35 @@ export function Dashboard({ onNavigate }: DashboardProps) {
 
   if (loading && !stats) {
     return (
-      <div className="flex min-h-[320px] items-center justify-center">
-        <LoadingSpinner size="lg" label="Loading governance dashboard..." />
+      <div className="space-y-6" role="status" aria-busy="true" aria-label="Loading governance dashboard">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div className="space-y-2">
+            <div className="h-7 w-56 rounded-lg bg-aegis-elevated motion-safe:animate-pulse" />
+            <div className="h-4 w-80 max-w-full rounded bg-aegis-surface motion-safe:animate-pulse" />
+          </div>
+          <div className="h-10 w-40 rounded-xl bg-aegis-elevated motion-safe:animate-pulse" />
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          {[0, 1, 2, 3].map((i) => (
+            <div
+              key={i}
+              className="h-[118px] rounded-2xl border border-aegis-border bg-aegis-surface p-5"
+            >
+              <div className="h-3 w-24 rounded bg-aegis-elevated motion-safe:animate-pulse" />
+              <div className="mt-4 h-7 w-16 rounded bg-aegis-elevated motion-safe:animate-pulse" />
+              <div className="mt-3 h-3 w-32 rounded bg-aegis-elevated/60 motion-safe:animate-pulse" />
+            </div>
+          ))}
+        </div>
+        <div className="grid gap-3 lg:grid-cols-3">
+          {[0, 1, 2].map((i) => (
+            <div
+              key={i}
+              className="h-[84px] rounded-xl border border-aegis-border bg-aegis-surface motion-safe:animate-pulse"
+            />
+          ))}
+        </div>
+        <span className="sr-only">Loading governance dashboard...</span>
       </div>
     );
   }
@@ -144,18 +170,9 @@ export function Dashboard({ onNavigate }: DashboardProps) {
         </div>
       )}
 
-      <section aria-label="Provider health status" className="grid gap-3 lg:grid-cols-3">
-        <LlmStatus
-          source={llmLive ? 'live' : undefined}
-          model={llmConfig.model || undefined}
-        />
-        <PerplexityStatus connected={perplexityLive} />
-        <FirebaseStatus connected={firebaseLive} />
-      </section>
-
       <section
         aria-label="Key governance metrics"
-        className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4"
+        className="grid gap-3 sm:grid-cols-2 sm:gap-4 xl:grid-cols-4"
       >
         <StatsCard
           title="Total Interactions"
@@ -189,6 +206,15 @@ export function Dashboard({ onNavigate }: DashboardProps) {
           icon={ShieldAlert}
           accent="amber"
         />
+      </section>
+
+      <section aria-label="Provider health status" className="grid gap-3 lg:grid-cols-3">
+        <LlmStatus
+          source={llmLive ? 'live' : undefined}
+          model={llmConfig.model || undefined}
+        />
+        <PerplexityStatus connected={perplexityLive} />
+        <FirebaseStatus connected={firebaseLive} />
       </section>
 
       <div className="grid gap-6 xl:grid-cols-3">

@@ -57,14 +57,14 @@ export function StatsCard({
 
   return (
     <div
-      className={`rounded-2xl border border-aegis-border bg-aegis-surface p-5 transition-colors hover:border-slate-700 ${className}`}
+      className={`rounded-2xl border border-aegis-border bg-aegis-surface p-4 transition-colors hover:border-slate-700 sm:p-5 ${className}`}
     >
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <p className="text-balance text-xs font-medium uppercase tracking-wider text-slate-400">
             {title}
           </p>
-          <p className="mt-2 text-3xl font-semibold tracking-tight text-slate-100 tabular-nums">
+          <p className="mt-2 text-2xl font-semibold tracking-tight text-slate-100 tabular-nums sm:text-3xl">
             {value}
           </p>
         </div>

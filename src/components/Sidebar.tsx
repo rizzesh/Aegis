@@ -55,7 +55,14 @@ const Sidebar: React.FC<SidebarProps> = ({ activeTab, onTabChange }) => {
   useEffect(() => {
     if (drawerOpen) {
       wasOpenRef.current = true;
+      const previousOverflow = document.body.style.overflow;
+      document.body.style.overflow = 'hidden';
       closeButtonRef.current?.focus();
+
+      const desktopQuery = window.matchMedia('(min-width: 1024px)');
+      const onMediaChange = (event: MediaQueryListEvent) => {
+        if (event.matches) setDrawerOpen(false);
+      };
 
       const onKeyDown = (event: KeyboardEvent) => {
         if (event.key === 'Escape') {
@@ -71,10 +78,14 @@ const Sidebar: React.FC<SidebarProps> = ({ activeTab, onTabChange }) => {
           if (focusable.length === 0) return;
           const first = focusable[0];
           const last = focusable[focusable.length - 1];
-          if (event.shiftKey && document.activeElement === first) {
+          const active = document.activeElement;
+          if (!drawerRef.current.contains(active)) {
+            event.preventDefault();
+            first.focus();
+          } else if (event.shiftKey && active === first) {
             event.preventDefault();
             last.focus();
-          } else if (!event.shiftKey && document.activeElement === last) {
+          } else if (!event.shiftKey && active === last) {
             event.preventDefault();
             first.focus();
           }
@@ -82,12 +93,19 @@ const Sidebar: React.FC<SidebarProps> = ({ activeTab, onTabChange }) => {
       };
 
       window.addEventListener('keydown', onKeyDown);
-      return () => window.removeEventListener('keydown', onKeyDown);
+      desktopQuery.addEventListener('change', onMediaChange);
+      return () => {
+        document.body.style.overflow = previousOverflow;
+        window.removeEventListener('keydown', onKeyDown);
+        desktopQuery.removeEventListener('change', onMediaChange);
+      };
     }
 
     if (wasOpenRef.current) {
       wasOpenRef.current = false;
-      menuButtonRef.current?.focus();
+      if (!window.matchMedia('(min-width: 1024px)').matches) {
+        menuButtonRef.current?.focus();
+      }
     }
   }, [drawerOpen]);
 
@@ -106,7 +124,7 @@ const Sidebar: React.FC<SidebarProps> = ({ activeTab, onTabChange }) => {
             type="button"
             aria-current={isActive ? 'page' : undefined}
             onClick={() => handleSelect(item.id)}
-            className={`flex min-h-[40px] w-full items-center gap-3 rounded-xl border px-3.5 py-2.5 text-sm font-medium transition-[background-color,border-color,color,transform] duration-150 active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100 ${FOCUS_RING} ${
+            className={`flex min-h-[44px] w-full items-center gap-3 rounded-xl border px-3.5 py-2.5 text-sm font-medium transition-[background-color,border-color,color,transform] duration-150 active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100 lg:min-h-[40px] ${FOCUS_RING} ${
               isActive
                 ? 'border-indigo-500/35 bg-indigo-500/15 text-indigo-200'
                 : 'border-transparent text-slate-400 hover:bg-white/[0.04] hover:text-slate-100'
@@ -152,7 +170,7 @@ const Sidebar: React.FC<SidebarProps> = ({ activeTab, onTabChange }) => {
           aria-controls={drawerId}
           aria-label="Open navigation menu"
           onClick={() => setDrawerOpen(true)}
-          className={`flex min-h-[40px] min-w-[40px] items-center justify-center rounded-xl border border-aegis-border bg-aegis-surface text-slate-200 transition-[background-color,border-color,transform] duration-150 hover:border-slate-600 hover:bg-aegis-elevated active:scale-[0.97] motion-reduce:transition-none motion-reduce:active:scale-100 ${FOCUS_RING}`}
+          className={`flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-aegis-border bg-aegis-surface text-slate-200 transition-[background-color,border-color,transform] duration-150 hover:border-slate-600 hover:bg-aegis-elevated active:scale-[0.97] motion-reduce:transition-none motion-reduce:active:scale-100 ${FOCUS_RING}`}
         >
           <Menu className="h-5 w-5" aria-hidden="true" />
         </button>
@@ -183,7 +201,7 @@ const Sidebar: React.FC<SidebarProps> = ({ activeTab, onTabChange }) => {
                 type="button"
                 aria-label="Close navigation menu"
                 onClick={() => setDrawerOpen(false)}
-                className={`flex min-h-[36px] min-w-[36px] items-center justify-center rounded-lg border border-aegis-border text-slate-300 transition-[background-color,color,transform] duration-150 hover:bg-aegis-elevated hover:text-slate-100 active:scale-[0.97] motion-reduce:transition-none motion-reduce:active:scale-100 ${FOCUS_RING}`}
+                className={`flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-aegis-border text-slate-300 transition-[background-color,color,transform] duration-150 hover:bg-aegis-elevated hover:text-slate-100 active:scale-[0.97] motion-reduce:transition-none motion-reduce:active:scale-100 ${FOCUS_RING}`}
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>

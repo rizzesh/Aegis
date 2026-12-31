@@ -101,6 +101,8 @@ export function Violations({ onNotify }: ViolationsProps) {
       return;
     }
 
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     closeButtonRef.current?.focus();
 
     const onKeyDown = (event: KeyboardEvent) => {
@@ -117,10 +119,14 @@ export function Violations({ onNotify }: ViolationsProps) {
         if (focusable.length === 0) return;
         const first = focusable[0];
         const last = focusable[focusable.length - 1];
-        if (event.shiftKey && document.activeElement === first) {
+        const active = document.activeElement;
+        if (!dialogRef.current.contains(active)) {
+          event.preventDefault();
+          first.focus();
+        } else if (event.shiftKey && active === first) {
           event.preventDefault();
           last.focus();
-        } else if (!event.shiftKey && document.activeElement === last) {
+        } else if (!event.shiftKey && active === last) {
           event.preventDefault();
           first.focus();
         }
@@ -128,7 +134,10 @@ export function Violations({ onNotify }: ViolationsProps) {
     };
 
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
   }, [selected]);
 
   const records = useMemo<ViolationRecord[]>(() => {
@@ -138,9 +147,9 @@ export function Violations({ onNotify }: ViolationsProps) {
         interaction.timestamp instanceof Date
           ? interaction.timestamp
           : new Date(interaction.timestamp);
-      for (const violation of interaction.violations) {
+      interaction.violations.forEach((violation, idx) => {
         flattened.push({
-          id: `${interaction.id}-${violation.type}-${violation.regulatoryFramework ?? ''}-${violation.location ?? ''}-${violation.description}`,
+          id: `${interaction.id}-${idx}-${violation.type}-${violation.regulatoryFramework ?? ''}-${violation.location ?? ''}`,
           interactionId: interaction.id,
           timestamp,
           input: interaction.input,
@@ -148,7 +157,7 @@ export function Violations({ onNotify }: ViolationsProps) {
           level: violation.complianceLevel ?? scoreToLevel(violation.severity),
           violation,
         });
-      }
+      });
     }
     return flattened;
   }, [interactions]);
@@ -281,7 +290,7 @@ export function Violations({ onNotify }: ViolationsProps) {
           <button
             type="button"
             onClick={handleExportCsv}
-            className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-xl border border-aegis-border bg-aegis-surface px-3.5 py-2 text-xs font-medium text-slate-200 transition-colors hover:border-slate-600 hover:bg-aegis-elevated ${FOCUS_RING}`}
+            className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-xl border border-aegis-border bg-aegis-surface px-3.5 py-2 text-xs font-medium text-slate-200 transition-[background-color,border-color,transform] duration-150 hover:border-slate-600 hover:bg-aegis-elevated active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100 ${FOCUS_RING}`}
           >
             <Download className="h-4 w-4 text-emerald-400" aria-hidden="true" />
             <span>Export CSV</span>
@@ -525,7 +534,7 @@ export function Violations({ onNotify }: ViolationsProps) {
                 type="button"
                 onClick={() => setSelected(null)}
                 aria-label="Close violation details"
-                className={`flex min-h-[32px] min-w-[32px] items-center justify-center rounded-lg border border-aegis-border text-slate-400 transition-colors hover:bg-aegis-elevated hover:text-slate-100 ${FOCUS_RING}`}
+                className={`flex min-h-[40px] min-w-[40px] shrink-0 items-center justify-center rounded-lg border border-aegis-border text-slate-400 transition-[background-color,color,transform] duration-150 hover:bg-aegis-elevated hover:text-slate-100 active:scale-[0.96] motion-reduce:transition-none motion-reduce:active:scale-100 ${FOCUS_RING}`}
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>

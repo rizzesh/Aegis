@@ -261,7 +261,7 @@ export function AuditLogs({ onNotify }: AuditLogsProps) {
             aria-controls={panelId}
             tabIndex={activeTab === 'interactions' ? 0 : -1}
             onClick={() => setActiveTab('interactions')}
-            className={`min-h-[32px] rounded-lg px-3.5 py-1.5 text-xs font-medium transition-colors focus-visible:ring-offset-2 focus-visible:ring-offset-aegis-canvas ${FOCUS_RING} ${
+            className={`min-h-[36px] rounded-lg px-3.5 py-1.5 text-xs font-medium transition-[background-color,color,transform] duration-150 active:scale-[0.98] focus-visible:ring-offset-2 focus-visible:ring-offset-aegis-canvas motion-reduce:transition-none motion-reduce:active:scale-100 ${FOCUS_RING} ${
               activeTab === 'interactions'
                 ? 'bg-indigo-600 text-white'
                 : 'text-slate-400 hover:text-slate-100'
@@ -278,7 +278,7 @@ export function AuditLogs({ onNotify }: AuditLogsProps) {
             aria-controls={panelId}
             tabIndex={activeTab === 'agentLogs' ? 0 : -1}
             onClick={() => setActiveTab('agentLogs')}
-            className={`min-h-[32px] rounded-lg px-3.5 py-1.5 text-xs font-medium transition-colors focus-visible:ring-offset-2 focus-visible:ring-offset-aegis-canvas ${FOCUS_RING} ${
+            className={`min-h-[36px] rounded-lg px-3.5 py-1.5 text-xs font-medium transition-[background-color,color,transform] duration-150 active:scale-[0.98] focus-visible:ring-offset-2 focus-visible:ring-offset-aegis-canvas motion-reduce:transition-none motion-reduce:active:scale-100 ${FOCUS_RING} ${
               activeTab === 'agentLogs'
                 ? 'bg-indigo-600 text-white'
                 : 'text-slate-400 hover:text-slate-100'
@@ -479,7 +479,7 @@ export function AuditLogs({ onNotify }: AuditLogsProps) {
                       <td className="whitespace-nowrap px-4 py-3 font-mono text-xs text-slate-400">
                         #{entry.interactionId.slice(-8)}
                       </td>
-                      <td className="max-w-md px-4 py-3 text-xs text-slate-200">
+                      <td className="max-w-md break-words px-4 py-3 text-xs text-slate-200">
                         {entry.details}
                       </td>
                       <td className="whitespace-nowrap px-4 py-3 text-right font-mono text-xs tabular-nums text-slate-300">

@@ -270,7 +270,7 @@ export function Settings({ onNotify }: SettingsProps) {
                           : prev,
                       )
                     }
-                    className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full border transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${FOCUS_RING} ${
+                    className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full border transition-colors after:absolute after:-inset-x-1 after:-inset-y-2.5 after:content-[''] disabled:cursor-not-allowed disabled:opacity-50 ${FOCUS_RING} ${
                       enabled
                         ? 'border-emerald-500/50 bg-emerald-600'
                         : 'border-slate-500 bg-slate-800'
