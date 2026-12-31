@@ -415,7 +415,10 @@ export function AuditLogs({ onNotify }: AuditLogsProps) {
                         : new Date(item.timestamp);
                     return (
                       <tr key={item.id} className="transition-colors hover:bg-white/[0.02]">
-                        <td className="whitespace-nowrap px-4 py-3 font-mono text-xs text-slate-300">
+                        <td
+                          className="whitespace-nowrap px-4 py-3 font-mono text-xs text-slate-300"
+                          title={`#${item.id}`}
+                        >
                           #{formatInteractionId(item.id)}
                         </td>
                         <td className="whitespace-nowrap px-4 py-3 font-mono text-xs text-slate-400 tabular-nums">
@@ -477,7 +480,10 @@ export function AuditLogs({ onNotify }: AuditLogsProps) {
                       <td className="whitespace-nowrap px-4 py-3">
                         <AgentBadge agentName={entry.agentName} action={entry.action} />
                       </td>
-                      <td className="whitespace-nowrap px-4 py-3 font-mono text-xs text-slate-400">
+                      <td
+                        className="whitespace-nowrap px-4 py-3 font-mono text-xs text-slate-400"
+                        title={`#${entry.interactionId}`}
+                      >
                         #{formatInteractionId(entry.interactionId)}
                       </td>
                       <td className="max-w-md break-words px-4 py-3 text-xs text-slate-200">

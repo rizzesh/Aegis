@@ -145,7 +145,10 @@ export function InteractionCard({
         </div>
 
         <div className="flex items-center gap-2 text-xs text-slate-400">
-          <span className="font-mono text-[11px] text-slate-400">
+          <span
+            className="font-mono text-[11px] text-slate-400"
+            title={`#${interaction.id}`}
+          >
             #{shortId}
           </span>
           {hasValidDate && (
