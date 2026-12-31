@@ -267,15 +267,15 @@ export function Dashboard({ onNavigate }: DashboardProps) {
               return (
                 <li
                   key={agent.key}
-                  className="flex items-center justify-between gap-2 rounded-xl border border-aegis-border bg-aegis-canvas/70 px-3 py-2.5"
+                  className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5 rounded-xl border border-aegis-border bg-aegis-canvas/70 px-3 py-2.5"
                 >
                   <AgentBadge agentName={agent.name} />
-                  <div className="flex items-center gap-2.5">
-                    <span className="font-mono text-xs tabular-nums text-slate-400">
+                  <div className="flex shrink-0 items-center gap-2.5">
+                    <span className="whitespace-nowrap font-mono text-xs tabular-nums text-slate-400">
                       {activity?.actions ?? 0} actions
                     </span>
                     <span
-                      className={`rounded-full px-2 py-0.5 text-[11px] font-medium ${
+                      className={`whitespace-nowrap rounded-full px-2 py-0.5 text-[11px] font-medium ${
                         enabled === true
                           ? 'bg-emerald-500/10 text-emerald-300'
                           : 'bg-slate-700/60 text-slate-300'
@@ -342,7 +342,10 @@ export function Dashboard({ onNavigate }: DashboardProps) {
                     </p>
                   </div>
                   <div className="flex items-center gap-3 text-xs text-slate-400">
-                    <span className="font-mono text-[11px]">
+                    <span
+                      className="font-mono text-[11px]"
+                      title={`#${item.interactionId}`}
+                    >
                       #{formatInteractionId(item.interactionId)}
                     </span>
                     {validDate && (

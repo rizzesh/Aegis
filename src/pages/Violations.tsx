@@ -542,8 +542,8 @@ export function Violations({ onNotify }: ViolationsProps) {
             </div>
 
             <div className="mt-4 space-y-4">
-              <div className="grid grid-cols-3 gap-3">
-                <div className="rounded-xl border border-aegis-border bg-aegis-canvas p-3">
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+                <div className="min-w-0 rounded-xl border border-aegis-border bg-aegis-canvas p-3">
                   <p className="text-[11px] uppercase tracking-wider text-slate-400">
                     Severity
                   </p>
@@ -551,7 +551,7 @@ export function Violations({ onNotify }: ViolationsProps) {
                     {selected.violation.severity.toFixed(1)}/10
                   </p>
                 </div>
-                <div className="rounded-xl border border-aegis-border bg-aegis-canvas p-3">
+                <div className="min-w-0 rounded-xl border border-aegis-border bg-aegis-canvas p-3">
                   <p className="text-[11px] uppercase tracking-wider text-slate-400">
                     Confidence
                   </p>
@@ -559,12 +559,12 @@ export function Violations({ onNotify }: ViolationsProps) {
                     {Math.round(selected.violation.confidence * 100)}%
                   </p>
                 </div>
-                <div className="rounded-xl border border-aegis-border bg-aegis-canvas p-3">
+                <div className="col-span-2 min-w-0 rounded-xl border border-aegis-border bg-aegis-canvas p-3 sm:col-span-1">
                   <p className="text-[11px] uppercase tracking-wider text-slate-400">
                     Interaction
                   </p>
                   <p
-                    className="mt-1 truncate font-mono text-xs font-semibold text-slate-100 sm:text-sm"
+                    className="mt-1 truncate font-mono text-sm font-semibold text-slate-100"
                     title={`#${selected.interactionId}`}
                   >
                     #{formatInteractionId(selected.interactionId)}
